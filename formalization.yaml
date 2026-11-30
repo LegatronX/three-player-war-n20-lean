@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Infinite games of deterministic three-player War (20-card round-robin witness and free-distribution minimum 12)"
+  description: >-
+    A self-contained, pure-kernel Lean 4 formalization (Lean core only, no Mathlib dependency,
+    0 sorry, no native_decide) of deterministic three-player War with decreasing pickup order.
+    We prove: (1) an explicit 20-card round-robin deal enters a cycle of exact least period 180
+    after exact preperiod 5 with all three players active forever (answering Spivey's Question 5
+    with 20 cards, improving on Davis's 23-card witness); (2) an explicit 12-card off-deal
+    partition lies on a cycle of exact least period 60; and (3) without any deal constraint,
+    no initial partition of n ≤ 11 cards admits an infinite game with all three players active
+    forever (proving the permanent-maxima lemma, tail rigidity mod 3, and finiteness/pigeonhole
+    from scratch), establishing that the exact free-distribution minimum is n = 12.
+  authors:
+    - name: "Christian Rolando"
+      orcid: "0009-0008-6423-5366"
+      github: "LegatronX"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Christian Rolando"
+      orcid: "0009-0008-6423-5366"
+      github: "LegatronX"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46", "00A08", "68V05"]
+
+sources:
+  - title: "The smallest deck admitting an infinite game of three-player War with three active players"
+    authors:
+      - "Christian Rolando"
+    id: "https://doi.org/10.5281/zenodo.24662281"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.24662281"
+    relationship: "formalizes"
+    note: >-
+      Companion preprint and verification archive (Zenodo concept DOI 10.5281/zenodo.24662281).
+      This repository formalizes the 20-card round-robin witness (exact preperiod 5, period 180),
+      the 12-card off-deal witness (period 60), and Corollary 2 (free-distribution minimum n = 12,
+      proving Lemmas 2–3 and no infinite game for n ≤ 11). The exhaustive n = 19 symbolic search
+      is not formalized in Lean.
+    license: "CC-BY-4.0"
+    author_endorsement: "endorsed"
+  - title: "Cycles in War"
+    authors:
+      - "Michael Z. Spivey"
+    id: "https://doi.org/10.1515/integ.2010.102"
+    type: "paper"
+    location: "https://math.colgate.edu/~integers/kg2/kg2.pdf"
+    relationship: "background"
+    note: "Integers 10 (2010), #G2, 747–764. Question 5 (p. 763) asks whether a standard deal can produce a cycle when the number of players is not a power of 2."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Standard three-player War deals that cycle"
+    authors:
+      - "Cinna Davis"
+    id: "https://github.com/1337isnot1337/solved-conjectures/blob/main/results/spivey-multiplayer-war/PROOF.md"
+    type: "web post"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/main/results/spivey-multiplayer-war/PROOF.md"
+    relationship: "background"
+    note: "Unrefereed online note (November 2026) giving a 23-card round-robin deal for three-player War with decreasing pickup (period 90). Our witness uses 20 cards."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete for all three declared theorems (`witness20_infinite`, `witness12_infinite`,
+    `no_infinite_game_le_11`), with 0 sorry and only the three standard axioms. Not formalized
+    here: the round-robin lower bound for 12 ≤ n ≤ 19 (including the n = 19 exhaustive symbolic
+    search reported in the companion preprint).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity", "Claude", "Codex"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted discovery of the 20-card witness, independent C++/Python/Rust verification,
+        and pure-kernel Lean 4 v4.35.0-rc2 formalization under human direction.
+      cost:
+        wall_time: "about two hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud VM"
+      prompting_notes: >-
+        The human directed the research, cross-checked the companion preprint across multiple
+        AI systems, and approved the Palomar formalization and packaging.
+  spend_usd: "subscription-based"
+  notes: >-
+    Lean proof written with AI assistance under the direction of Christian Rolando.
+    Correctness rests on the Lean 4 kernel and Comparator (no native_decide / ofReduceBool).
+
+fidelity:
+  divergences: >-
+    None known. The rules (distinct ranks 1..n, decreasing pickup order, round-robin deal,
+    all three players non-empty at every round) match Section 2 of the companion preprint.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Christian Rolando"
+  notes: >-
+    The 20-card and 12-card witnesses and the n ≤ 11 proof were verified by the Lean 4 kernel
+    and independently cross-checked in Python, C++17, and Rust.
+
+alignment:
+  namespace: "ThreePlayerWar"
+  statements:
+    - source: "Theorem 1 (upper bound, n = 20)"
+      lean: "ThreePlayerWar.witness20_infinite"
+      module: "Challenge"
+      status: "proved"
+      note: "20-card round-robin deal with exact preperiod 5 and exact least period 180."
+    - source: "Remark 5 (off-deal witness, n = 12)"
+      lean: "ThreePlayerWar.witness12_infinite"
+      module: "Challenge"
+      status: "proved"
+      note: "12-card off-deal partition with exact least period 60."
+    - source: "Corollary 2 (free-distribution lower bound, n ≤ 11)"
+      lean: "ThreePlayerWar.no_infinite_game_le_11"
+      module: "Challenge"
+      status: "proved"
+      note: "No initial partition of n ≤ 11 cards admits an infinite three-active-player game."
+
+acknowledgements: >-
+  Lean 4; Palomar Registry for the verification template.

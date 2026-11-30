@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ThreePlayerWar.witness20_infinite",
+    "ThreePlayerWar.witness12_infinite",
+    "ThreePlayerWar.no_infinite_game_le_11"
+  ],
+  "definition_names": [
+    "ThreePlayerWar.State",
+    "ThreePlayerWar.sort3Desc",
+    "ThreePlayerWar.step",
+    "ThreePlayerWar.stepN",
+    "ThreePlayerWar.deal",
+    "ThreePlayerWar.IsDeck",
+    "ThreePlayerWar.IsPartitionOfDeck",
+    "ThreePlayerWar.ActiveForever",
+    "ThreePlayerWar.witness20",
+    "ThreePlayerWar.witness12"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
