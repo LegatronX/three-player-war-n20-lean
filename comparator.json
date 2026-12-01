@@ -7,7 +7,6 @@
     "ThreePlayerWar.no_infinite_game_le_11"
   ],
   "definition_names": [
-    "ThreePlayerWar.State",
     "ThreePlayerWar.sort3Desc",
     "ThreePlayerWar.step",
     "ThreePlayerWar.stepN",
