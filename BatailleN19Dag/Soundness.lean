@@ -1,8 +1,12 @@
-import BatailleN19Dag.Model
-import BatailleN19Dag.DagCert
-import BatailleN19Dag.CheckV0
-import BatailleN19Dag.CheckV1
-import BatailleN19Dag.CheckV2
+module
+
+public import BatailleN19Dag.Model
+public import BatailleN19Dag.DagCert
+public import BatailleN19Dag.CheckV0
+public import BatailleN19Dag.CheckV1
+public import BatailleN19Dag.CheckV2
+
+@[expose] public section
 
 /-!
 # Soundness of the Static DAG Refutation Checker (Pure-Core Lean 4)

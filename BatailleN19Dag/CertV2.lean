@@ -1,4 +1,8 @@
-import BatailleN19Dag.DagCert
+module
+
+public import BatailleN19Dag.DagCert
+
+@[expose] public section
 
 namespace BatailleN19Dag
 

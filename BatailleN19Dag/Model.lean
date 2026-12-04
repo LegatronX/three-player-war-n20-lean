@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Three-player deterministic War (decreasing pickup) — Core Model
 

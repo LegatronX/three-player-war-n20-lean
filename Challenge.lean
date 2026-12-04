@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Infinite games of deterministic three-player War
 

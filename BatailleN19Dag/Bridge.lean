@@ -1,5 +1,9 @@
-import BatailleN19Dag
-import BatailleN19Dag.Game
+module
+
+public import BatailleN19Dag
+public import BatailleN19Dag.Game
+
+@[expose] public section
 
 /-!
 # Analytic Bridge: From Pure Game Rules (`ThreePlayerWar`) to `no_phaseRun_K19`

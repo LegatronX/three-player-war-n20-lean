@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Minimum deck size 20 for balanced three-player War and free-distribution exclusion at n = 19"
   description: >-
-    A self-contained, pure-kernel Lean 4 formalization (Lean core v4.33.1 only, no Mathlib dependency,
+    A self-contained, pure-kernel Lean 4 formalization (Lean core v4.35.0-rc2 only, no Mathlib dependency,
     0 sorry, no native_decide, no ofReduceBool) of deterministic three-player War with decreasing pickup
     order. We prove completely from first principles: (1) an explicit 20-card round-robin deal enters a
     cycle of exact least period 180 after exact preperiod 5 with all three players active forever
@@ -85,7 +85,7 @@ automation:
       framework: "Antigravity"
       tool_setup: >-
         AI-assisted discovery of the 20-card witness, independent Python/C++17/Rust/Go verification,
-        2,362-node static refutation DAG certificate generation, and pure-kernel Lean 4 v4.33.1
+        2,362-node static refutation DAG certificate generation, and pure-kernel Lean 4 v4.35.0-rc2
         formalization under human direction.
       cost:
         wall_time: "about six hours total across v1 and v2"
@@ -109,7 +109,7 @@ review:
   reviewers:
     - "Christian Rolando"
   notes: >-
-    All six theorems were verified by the pure Lean 4.33.1 kernel (0 sorry, no native_decide,
+    All six theorems were verified by the pure Lean 4.35.0-rc2 kernel (0 sorry, no native_decide,
     no ofReduceBool, no Mathlib) and independently cross-checked in Python, C++17, Rust, and Go.
 
 alignment:

@@ -1,4 +1,8 @@
-import BatailleN19Dag.Model
+module
+
+public import BatailleN19Dag.Model
+
+@[expose] public section
 
 /-!
 # Static DAG Certificate Types and Zero-Search Pure-Kernel Checker

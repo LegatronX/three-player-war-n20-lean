@@ -1,1 +1,6 @@
-import BatailleN19Dag.Bridge
+module
+
+public import BatailleN19Dag.Bridge
+
+@[expose] public section
+

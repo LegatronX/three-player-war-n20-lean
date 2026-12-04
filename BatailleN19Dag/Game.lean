@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Proof of infinite games of deterministic three-player War
 

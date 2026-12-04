@@ -1,6 +1,10 @@
-import BatailleN19Dag.Model
-import BatailleN19Dag.DagCert
-import BatailleN19Dag.CertV0
+module
+
+public import BatailleN19Dag.Model
+public import BatailleN19Dag.DagCert
+public import BatailleN19Dag.CertV0
+
+@[expose] public section
 
 set_option maxRecDepth 8000
 set_option maxHeartbeats 800000

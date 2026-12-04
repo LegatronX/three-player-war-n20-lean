@@ -3,7 +3,7 @@
 Author: **Christian Rolando** (Independent researcher, ORCID: `0009-0008-6423-5366`)  
 Companion preprint & archive (v4): <https://doi.org/10.5281/zenodo.24847724> (concept DOI: <https://doi.org/10.5281/zenodo.24662281>)
 
-Self-contained, pure-kernel Lean 4 formalization (`leanprover/lean4:v4.33.1`, **no Mathlib**, **0 `sorry`**, **no `native_decide`**, **no `ofReduceBool`**) proving:
+Self-contained, pure-kernel Lean 4 formalization (`leanprover/lean4:v4.35.0-rc2`, **no Mathlib**, **0 `sorry`**, **no `native_decide`**, **no `ofReduceBool`**) proving:
 
 1. `ThreePlayerWar.witness20_infinite` — explicit 20-card round-robin deal entering a cycle of exact least period 180 after preperiod 5.
 2. `ThreePlayerWar.witness12_infinite` — explicit 12-card off-deal cycle of exact least period 60.

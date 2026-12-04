@@ -1,6 +1,10 @@
-import BatailleN19Dag.Model
-import BatailleN19Dag.DagCert
-import BatailleN19Dag.CertV2
+module
+
+public import BatailleN19Dag.Model
+public import BatailleN19Dag.DagCert
+public import BatailleN19Dag.CertV2
+
+@[expose] public section
 
 namespace BatailleN19Dag
 
