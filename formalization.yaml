@@ -2,17 +2,20 @@
 version: "v0.4"
 
 project:
-  name: "Infinite games of deterministic three-player War (20-card round-robin witness and free-distribution minimum 12)"
+  name: "Minimum deck size 20 for balanced three-player War and free-distribution exclusion at n = 19"
   description: >-
-    A self-contained, pure-kernel Lean 4 formalization (Lean core only, no Mathlib dependency,
-    0 sorry, no native_decide) of deterministic three-player War with decreasing pickup order.
-    We prove: (1) an explicit 20-card round-robin deal enters a cycle of exact least period 180
-    after exact preperiod 5 with all three players active forever (answering Spivey's Question 5
-    with 20 cards, improving on Davis's 23-card witness); (2) an explicit 12-card off-deal
-    partition lies on a cycle of exact least period 60; and (3) without any deal constraint,
-    no initial partition of n ≤ 11 cards admits an infinite game with all three players active
-    forever (proving the permanent-maxima lemma, tail rigidity mod 3, and finiteness/pigeonhole
-    from scratch), establishing that the exact free-distribution minimum is n = 12.
+    A self-contained, pure-kernel Lean 4 formalization (Lean core v4.33.1 only, no Mathlib dependency,
+    0 sorry, no native_decide, no ofReduceBool) of deterministic three-player War with decreasing pickup
+    order. We prove completely from first principles: (1) an explicit 20-card round-robin deal enters a
+    cycle of exact least period 180 after exact preperiod 5 with all three players active forever
+    (answering Spivey's Question 5 optimally); (2) an explicit 12-card off-deal partition lies on a
+    cycle of exact least period 60; (3) no initial partition of n ≤ 11 cards admits an all-active
+    infinite game; (4) no initial partition of n = 19 cards (even without a deal constraint) admits an
+    all-active infinite game, via a 2,362-node static refutation DAG certificate verified in pure kernel
+    (`by decide`) together with a complete semantic soundness proof and analytic reduction; (5) no
+    initial partition of n < 20 cards with 3 ∤ n admits an all-active infinite game (covering
+    n ∈ {1..11, 13, 14, 16, 17, 19}); and (6) no round-robin deal of n < 20 cards admits an all-active
+    infinite game (including n ∈ {12, 15, 18} via the phase obstruction n ≥ 24), establishing N_min = 20.
   authors:
     - name: "Christian Rolando"
       orcid: "0009-0008-6423-5366"
@@ -28,19 +31,20 @@ classification:
   msc2020: ["91A46", "00A08", "68V05"]
 
 sources:
-  - title: "The smallest deck admitting an infinite game of three-player War with three active players"
+  - title: "The minimum deck size for nontermination from a balanced deal in three-player War"
     authors:
       - "Christian Rolando"
-    id: "https://doi.org/10.5281/zenodo.24662281"
+    id: "https://doi.org/10.5281/zenodo.24847724"
     type: "preprint"
-    location: "https://doi.org/10.5281/zenodo.24662281"
+    location: "https://doi.org/10.5281/zenodo.24847724"
     relationship: "formalizes"
     note: >-
-      Companion preprint and verification archive (Zenodo concept DOI 10.5281/zenodo.24662281).
-      This repository formalizes the 20-card round-robin witness (exact preperiod 5, period 180),
-      the 12-card off-deal witness (period 60), and Corollary 2 (free-distribution minimum n = 12,
-      proving Lemmas 2–3 and no infinite game for n ≤ 11). The exhaustive n = 19 symbolic search
-      is not formalized in Lean.
+      Companion preprint v4 and verification archive (version DOI 10.5281/zenodo.24847724;
+      concept DOI 10.5281/zenodo.24662281). This repository formalizes all main theorems completely
+      in pure-core Lean 4: the 20-card round-robin witness, the 12-card off-deal witness, the
+      free-distribution lower bound for n ≤ 11 and all 3 ∤ n < 20 (including n = 16, 17 by 6-round
+      infinite descent and n = 19 by a 2,362-node static DAG certificate), and the complete
+      round-robin lower bound n < 20.
     license: "CC-BY-4.0"
     author_endorsement: "endorsed"
   - title: "Cycles in War"
@@ -60,16 +64,16 @@ sources:
     type: "web post"
     location: "https://github.com/1337isnot1337/solved-conjectures/blob/main/results/spivey-multiplayer-war/PROOF.md"
     relationship: "background"
-    note: "Unrefereed online note (November 2026) giving a 23-card round-robin deal for three-player War with decreasing pickup (period 90). Our witness uses 20 cards."
+    note: "Unrefereed online note (November 2026) giving a 23-card round-robin deal for three-player War with decreasing pickup (period 90). Our witness uses 20 cards and is proved minimal."
     license: "unknown"
     author_endorsement: "not-contacted"
 
 status:
   scope: >-
-    Complete for all three declared theorems (`witness20_infinite`, `witness12_infinite`,
-    `no_infinite_game_le_11`), with 0 sorry and only the three standard axioms. Not formalized
-    here: the round-robin lower bound for 12 ≤ n ≤ 19 (including the n = 19 exhaustive symbolic
-    search reported in the companion preprint).
+    Complete for all six declared theorems (`witness20_infinite`, `witness12_infinite`,
+    `no_infinite_game_le_11`, `no_infinite_game_19`, `no_infinite_game_non_mult3_lt_20`,
+    `no_infinite_round_robin_lt_20`), with 0 sorry and only the three standard axioms
+    (`propext`, `Quot.sound`, `Classical.choice`).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -80,15 +84,16 @@ automation:
       models: ["Antigravity", "Claude", "Codex"]
       framework: "Antigravity"
       tool_setup: >-
-        AI-assisted discovery of the 20-card witness, independent C++/Python/Rust verification,
-        and pure-kernel Lean 4 v4.35.0-rc2 formalization under human direction.
+        AI-assisted discovery of the 20-card witness, independent Python/C++17/Rust/Go verification,
+        2,362-node static refutation DAG certificate generation, and pure-kernel Lean 4 v4.33.1
+        formalization under human direction.
       cost:
-        wall_time: "about two hours"
+        wall_time: "about six hours total across v1 and v2"
         spend_usd: "subscription-based"
-        hardware: "cloud VM"
+        hardware: "local Mac + GitHub Actions"
       prompting_notes: >-
         The human directed the research, cross-checked the companion preprint across multiple
-        AI systems, and approved the Palomar formalization and packaging.
+        AI systems, and approved the Palomar v2 formalization and packaging.
   spend_usd: "subscription-based"
   notes: >-
     Lean proof written with AI assistance under the direction of Christian Rolando.
@@ -104,8 +109,8 @@ review:
   reviewers:
     - "Christian Rolando"
   notes: >-
-    The 20-card and 12-card witnesses and the n ≤ 11 proof were verified by the Lean 4 kernel
-    and independently cross-checked in Python, C++17, and Rust.
+    All six theorems were verified by the pure Lean 4.33.1 kernel (0 sorry, no native_decide,
+    no ofReduceBool, no Mathlib) and independently cross-checked in Python, C++17, Rust, and Go.
 
 alignment:
   namespace: "ThreePlayerWar"
@@ -125,6 +130,21 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "No initial partition of n ≤ 11 cards admits an infinite three-active-player game."
+    - source: "Theorem 1 / Section 5 (free-distribution exclusion at n = 19)"
+      lean: "ThreePlayerWar.no_infinite_game_19"
+      module: "Challenge"
+      status: "proved"
+      note: "No initial partition of 19 cards admits an all-active infinite game (2,362-node DAG + soundness)."
+    - source: "Theorem 1 (free-distribution exclusion for all 3 ∤ n < 20)"
+      lean: "ThreePlayerWar.no_infinite_game_non_mult3_lt_20"
+      module: "Challenge"
+      status: "proved"
+      note: "No initial partition of n < 20 cards with 3 ∤ n admits an all-active infinite game."
+    - source: "Theorem 1 (balanced-deal lower bound, n < 20)"
+      lean: "ThreePlayerWar.no_infinite_round_robin_lt_20"
+      module: "Challenge"
+      status: "proved"
+      note: "No round-robin deal of n < 20 cards admits an all-active infinite game; with witness20_infinite, N_min = 20."
 
 acknowledgements: >-
   Lean 4; Palomar Registry for the verification template.

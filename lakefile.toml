@@ -1,6 +1,9 @@
 name = "ThreePlayerWar"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["Challenge", "Solution"]
+
+[[lean_lib]]
+name = "BatailleN19Dag"
 
 [[lean_lib]]
 name = "Challenge"

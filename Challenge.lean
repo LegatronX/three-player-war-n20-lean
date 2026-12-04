@@ -1,7 +1,3 @@
-module
-
-@[expose] public section
-
 /-!
 # Infinite games of deterministic three-player War
 
@@ -16,15 +12,21 @@ We formalize deterministic three-player War with decreasing pickup order:
 - A round-robin deal distributes `d_0, d_1, ...` to players A, B, C according to
   `i % 3 = 0, 1, 2`.
 
-We prove:
+We prove (pure-core Lean 4, no Mathlib, 0 `sorry`, no `native_decide`, no `ofReduceBool`):
 1. `witness20_infinite`: an explicit 20-card round-robin deal enters a cycle of
    exact period 180 after exact preperiod 5, with all three players active forever.
 2. `witness12_infinite`: an explicit 12-card (off-deal) initial partition lies on
    a cycle of exact period 60, with all three players active forever.
-3. `no_infinite_game_le_11`: no initial distribution of `n ≤ 11` cards among three
-   players admits an infinite game with all three players active forever.
-   Together with `witness12_infinite`, this establishes that the exact minimum
-   without a deal constraint is `n = 12`.
+3. `no_infinite_game_le_11`: no initial distribution of `n ≤ 11` cards admits an
+   infinite all-active game.
+4. `no_infinite_game_19`: no initial distribution of `n = 19` cards (even without
+   any deal constraint) admits an infinite all-active game (via a pure-kernel
+   verified 2,362-node static refutation DAG certificate and complete soundness proof).
+5. `no_infinite_game_non_mult3_lt_20`: no initial distribution of `n < 20` cards
+   with `3 ∤ n` admits an infinite all-active game (`n ∈ {1..11, 13, 14, 16, 17, 19}`).
+6. `no_infinite_round_robin_lt_20`: no round-robin deal of `n < 20` cards admits an
+   infinite all-active game. Together with `witness20_infinite`, this establishes
+   that the exact minimum deck size for a balanced (round-robin) deal is `n = 20`.
 -/
 
 namespace ThreePlayerWar
@@ -128,6 +130,25 @@ theorem witness12_infinite :
 an infinite game in which all three players remain active forever. -/
 theorem no_infinite_game_le_11 :
     ∀ n ≤ 11, ∀ s : State, IsPartitionOfDeck n s → ¬ ActiveForever s := by
+  sorry
+
+/-- Without any deal constraint, no initial partition of `19` cards admits
+an infinite game in which all three players remain active forever. -/
+theorem no_infinite_game_19 :
+    ∀ s : State, IsPartitionOfDeck 19 s → ¬ ActiveForever s := by
+  sorry
+
+/-- Without any deal constraint, no initial partition of `n < 20` cards with `3 ∤ n`
+admits an infinite game in which all three players remain active forever. -/
+theorem no_infinite_game_non_mult3_lt_20 :
+    ∀ n < 20, n % 3 ≠ 0 → ∀ s : State, IsPartitionOfDeck n s → ¬ ActiveForever s := by
+  sorry
+
+/-- No round-robin deal of `n < 20` cards admits an infinite game in which
+all three players remain active forever. Together with `witness20_infinite`,
+this establishes that the exact minimum balanced deck size is `n = 20`. -/
+theorem no_infinite_round_robin_lt_20 :
+    ∀ n < 20, ∀ cards : List Nat, IsDeck n cards → ¬ ActiveForever (deal cards) := by
   sorry
 
 end ThreePlayerWar

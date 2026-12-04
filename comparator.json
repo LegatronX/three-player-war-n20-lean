@@ -4,7 +4,10 @@
   "theorem_names": [
     "ThreePlayerWar.witness20_infinite",
     "ThreePlayerWar.witness12_infinite",
-    "ThreePlayerWar.no_infinite_game_le_11"
+    "ThreePlayerWar.no_infinite_game_le_11",
+    "ThreePlayerWar.no_infinite_game_19",
+    "ThreePlayerWar.no_infinite_game_non_mult3_lt_20",
+    "ThreePlayerWar.no_infinite_round_robin_lt_20"
   ],
   "definition_names": [
     "ThreePlayerWar.sort3Desc",
